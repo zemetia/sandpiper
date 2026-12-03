@@ -1,9 +1,11 @@
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { postgresAdapter } from '@payloadcms/db-postgres';
+import { sqliteD1Adapter } from '@payloadcms/db-d1-sqlite';
+import type { SQLiteAdapterArgs } from '@payloadcms/db-d1-sqlite';
 import { seoPlugin } from '@payloadcms/plugin-seo';
 import { lexicalEditor } from '@payloadcms/richtext-lexical';
-import { vercelBlobStorage } from '@payloadcms/storage-vercel-blob';
+import { r2Storage } from '@payloadcms/storage-r2';
+import type { R2StorageOptions } from '@payloadcms/storage-r2';
 import { buildConfig } from 'payload';
 import sharp from 'sharp';
 
@@ -26,12 +28,87 @@ import { migrations } from './migrations';
 
 const filename = fileURLToPath(import.meta.url);
 const dirname = path.dirname(filename);
-const siteUrl = appUrl ?? 'http://localhost:3000';
-// DATABASE_URL / POSTGRES_URL are what Vercel's Neon integration sets.
-const databaseUrl =
-  process.env['DATABASE_URI'] || process.env['DATABASE_URL'] || process.env['POSTGRES_URL'] || '';
-// Hosted Postgres (Neon) refuses plaintext connections, even without `sslmode` in the URL.
-const isLocalDatabase = /@(?:localhost|127\.0\.0\.1|\[::1\])(?::\d+)?\//.test(databaseUrl);
+
+type D1Binding = SQLiteAdapterArgs['binding'];
+type R2Binding = R2StorageOptions['bucket'];
+
+interface ResolvedCloudflareEnv {
+  d1: D1Binding;
+  r2: R2Binding;
+  appUrl?: string;
+  secret?: string;
+}
+
+async function resolveCloudflareEnv(): Promise<ResolvedCloudflareEnv> {
+  try {
+    const { env } = await import('cloudflare:workers');
+    if (env && 'D1' in env && env.D1) {
+      const cfEnv = env as unknown as {
+        D1: D1Binding;
+        R2?: R2Binding;
+        NEXT_PUBLIC_APP_URL?: string;
+        PAYLOAD_SECRET?: string;
+      };
+      return {
+        d1: cfEnv.D1,
+        r2: cfEnv.R2 ?? ({} as R2Binding),
+        appUrl: cfEnv.NEXT_PUBLIC_APP_URL,
+        secret: cfEnv.PAYLOAD_SECRET,
+      };
+    }
+  } catch {
+    // Outside Cloudflare Workers (Payload CLI, scripts, Next dev)
+  }
+
+  if (process.env['PAYLOAD_MIGRATING'] === 'true') {
+    return { d1: {} as D1Binding, r2: {} as R2Binding };
+  }
+
+  // Local Node fallback backed by Miniflare D1 & R2 in `.cloudflare/state/v3`
+  const miniflarePkg = 'miniflare';
+  const { Miniflare } = (await import(/* @vite-ignore */ miniflarePkg)) as {
+    Miniflare: new (opts: Record<string, unknown>) => {
+      getD1Database: (binding: string) => Promise<D1Binding>;
+      getR2Bucket: (binding: string) => Promise<R2Binding>;
+    };
+  };
+  const mf = new Miniflare({
+    resourcePersistencePath: '.cloudflare/state/v3',
+    workers: [
+      {
+        config: {
+          name: 'sandpiper-local',
+          compatibilityDate: '2026-12-03',
+          env: {
+            D1: { type: 'd1', id: '6937795a-9735-4b0c-b154-e29709fbfc8d', name: 'sandpiper-db' },
+            R2: { type: 'r2', name: 'sandpiper-media' },
+          },
+          manifest: {
+            mainModule: 'index.js',
+            modules: {
+              'index.js': {
+                type: 'esm',
+                contents: 'export default { fetch() { return new Response("ok"); } }',
+              },
+            },
+          },
+        },
+      },
+    ],
+  });
+  return {
+    d1: await mf.getD1Database('D1'),
+    r2: await mf.getR2Bucket('R2'),
+  };
+}
+
+const cfEnv = await resolveCloudflareEnv();
+const rawSiteUrl = cfEnv.appUrl ?? appUrl ?? 'http://localhost:3000';
+const siteUrl = (/^https?:\/\//.test(rawSiteUrl) ? rawSiteUrl : `https://${rawSiteUrl}`).replace(
+  /\/+$/,
+  '',
+);
+const resolvedSecret = cfEnv.secret || payloadSecret;
 
 type SeoDoc = {
   title?: string;
@@ -43,6 +120,8 @@ type SeoDoc = {
 
 export default buildConfig({
   serverURL: siteUrl,
+  // Cloudflare Workers caps PBKDF2 at 100k iterations (Payload defaults to 600k).
+  auth: { passwordHashIterations: 100000 },
   admin: {
     user: Users.slug,
     importMap: { baseDir: path.resolve(dirname) },
@@ -94,14 +173,12 @@ export default buildConfig({
     fallback: true,
   },
   plugins: [
-    // Vercel's filesystem is read-only, so production media lives in Vercel Blob. Without
-    // BLOB_READ_WRITE_TOKEN (local dev) the plugin disables itself and uploads stay in ./media.
-    // Files are served through /api/media/file/…, same as local storage. alwaysInsertFields keeps
-    // the plugin's `prefix` / `_objectKey` columns in every environment, token or not.
-    vercelBlobStorage({
+    // Media lives in Cloudflare R2 (`sandpiper-media`). Files are served through
+    // `/api/media/file/...`. alwaysInsertFields keeps the `prefix` column consistent.
+    r2Storage({
       alwaysInsertFields: true,
+      bucket: cfEnv.r2,
       collections: { media: true },
-      token: process.env['BLOB_READ_WRITE_TOKEN'],
     }),
     seoPlugin({
       // The site appends " · Sandpiper" via its title template — don't repeat the brand here.
@@ -117,11 +194,11 @@ export default buildConfig({
   ],
   sharp,
   editor: lexicalEditor(),
-  secret: payloadSecret,
+  secret: resolvedSecret,
   typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },
-  db: postgresAdapter({
-    pool: { connectionString: databaseUrl, ...(isLocalDatabase ? {} : { ssl: true }) },
-    // Dev pushes the schema on the fly; production (Vercel build + functions) runs these instead.
+  db: sqliteD1Adapter({
+    binding: cfEnv.d1,
+    // Dev pushes the schema on the fly; production (Cloudflare Workers) runs these instead.
     prodMigrations: migrations,
   }),
 });
