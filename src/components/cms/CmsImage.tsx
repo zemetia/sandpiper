@@ -7,11 +7,13 @@ export interface CmsImageProps {
   image: ImageVO | null;
   sizes: string;
   priority?: boolean;
+  /** `eager` for images that start hidden (e.g. off-screen carousel slides). */
+  loading?: 'eager' | 'lazy';
   className?: string;
 }
 
 /** Fills its (relatively positioned) parent. Falls back to a branded gradient when no photo is set. */
-export function CmsImage({ image, sizes, priority, className }: CmsImageProps) {
+export function CmsImage({ image, sizes, priority, loading, className }: CmsImageProps) {
   if (!image) {
     return (
       <div
@@ -31,6 +33,11 @@ export function CmsImage({ image, sizes, priority, className }: CmsImageProps) {
       fill
       sizes={sizes}
       priority={priority}
+      loading={priority ? undefined : loading}
+      // Payload serves media from a dynamic route handler (`/api/media/file/...`), which vinext's
+      // Worker `/_next/image` endpoint rejects because it only fetches static assets; Payload
+      // already generates pre-sized WebP variants per slot (`thumbnail`, `card`, `hero`).
+      unoptimized
       className={cn('object-cover', className)}
       style={{ objectPosition: image.position }}
     />

@@ -132,4 +132,8 @@ describe('applyRateLimit', () => {
   it('leaves non-API routes alone', async () => {
     expect(await fire(100, () => request('/menu'))).not.toContain(429);
   });
+
+  it('leaves public media file reads unthrottled', async () => {
+    expect(await fire(100, () => request('/api/media/file/photo.avif'))).not.toContain(429);
+  });
 });

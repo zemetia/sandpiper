@@ -77,6 +77,12 @@ function tooManyRequests(limit: number, resetAt: number, now: number) {
 export async function applyRateLimit(request: NextRequest): Promise<NextResponse | null> {
   const { pathname } = request.nextUrl;
   if (!pathname.startsWith('/api')) return null;
+  if (
+    (request.method === 'GET' || request.method === 'HEAD') &&
+    pathname.startsWith('/api/media/file/')
+  ) {
+    return null;
+  }
 
   const now = Date.now();
   const ip = clientIp(request.headers);
