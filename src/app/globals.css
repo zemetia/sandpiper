@@ -7,17 +7,33 @@
   --font-ui: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
   --font-script: var(--font-caveat), 'Comic Sans MS', cursive;
   --font-mono: ui-monospace, 'Cascadia Code', monospace;
+  /* v2 (ArchaDev design): Inter for headlines + nav, Outfit for body + buttons */
+  --font-headline: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
 
-  /* ─── Sandpiper palette (yellow / blue / ink / cream) ────────── */
-  --color-sunny: oklch(0.896 0.166 95.7);
-  --color-sunny-soft: oklch(0.954 0.084 97.4);
-  --color-blue: oklch(0.405 0.222 266.1);
-  --color-blue-deep: oklch(0.325 0.177 266.4);
-  --color-berry: oklch(0.593 0.203 6.2);
-  --color-ink: oklch(0.234 0.109 268.3);
-  --color-cream: oklch(0.987 0.023 96);
-  --color-paper: oklch(1 0 0);
-  --color-slate: oklch(0.458 0.034 285);
+  /* ─── Sandpiper v2 palette — mirrors the ArchaDev design tokens ─ */
+  --color-butter: oklch(0.914 0.141 95.8); /* color/butter #ffe26b */
+  --color-butter-pale: oklch(0.987 0.023 96); /* color/butter-pale #fffbea */
+  --color-cobalt: oklch(0.466 0.166 271.4); /* color/cobalt #3b4cb5 */
+  --color-cobalt-deep: oklch(0.377 0.135 271.4); /* color/cobalt-deep #2a3788 */
+  --color-navy: oklch(0.312 0.087 274.1); /* color/navy #242b5c */
+  --color-navy-dark: oklch(0.234 0.109 268.3); /* color/navy-dark #0a1450 */
+  --color-cream: oklch(0.983 0.012 67.7); /* color/cream #fff8f1 */
+  --color-cream-warm: oklch(0.942 0.023 75.9); /* color/cream-warm #f5eadb */
+  --color-lavender: oklch(0.93 0.022 277.5); /* color/lavender #e4e7f7 */
+  --color-paper: oklch(1 0 0); /* color/white */
+  --color-slate: oklch(0.557 0.048 279); /* color/muted #6d7190 */
+  /* Hero photo shade (#1b2354) and the WhatsApp brand pill. */
+  --color-shade: oklch(0.28 0.089 272.4);
+  --color-whatsapp: oklch(0.761 0.201 149.7);
+
+  /* Legacy names used across the older pages — aliased onto the v2 tokens. */
+  --color-sunny: var(--color-butter);
+  --color-sunny-soft: var(--color-butter-pale);
+  --color-blue: var(--color-cobalt);
+  --color-blue-deep: var(--color-cobalt-deep);
+  --color-berry: var(--color-cobalt-deep);
+  --color-ink: var(--color-navy);
 
   /* Delivery partner brand tiles (Order page) */
   --color-doordash: oklch(0.645 0.242 31.8);
@@ -30,29 +46,29 @@
   --color-background: var(--color-cream);
   --color-surface: var(--color-paper);
   --color-surface-raised: var(--color-sunny-soft);
-  --color-surface-overlay: oklch(0.93 0.11 96);
+  --color-surface-overlay: oklch(0.95 0.08 96);
 
   /* Text */
   --color-foreground: var(--color-ink);
   --color-foreground-muted: var(--color-slate);
-  --color-foreground-subtle: oklch(0.234 0.109 268.3 / 0.55);
+  --color-foreground-subtle: color-mix(in oklch, var(--color-navy) 55%, transparent);
 
   /* Border */
-  --color-border: oklch(0.234 0.109 268.3 / 0.14);
+  --color-border: color-mix(in oklch, var(--color-navy) 14%, transparent);
   --color-border-strong: var(--color-ink);
-  --color-input: oklch(0.234 0.109 268.3 / 0.2);
+  --color-input: color-mix(in oklch, var(--color-navy) 20%, transparent);
 
   /* Primary — Sandpiper blue */
   --color-primary: var(--color-blue);
   --color-primary-hover: var(--color-blue-deep);
-  --color-primary-active: oklch(0.29 0.16 266.4);
+  --color-primary-active: oklch(0.33 0.12 271.4);
   --color-primary-foreground: var(--color-paper);
-  --color-primary-subtle: oklch(0.405 0.222 266.1 / 0.1);
-  --color-primary-glow: oklch(0.405 0.222 266.1 / 0.25);
+  --color-primary-subtle: color-mix(in oklch, var(--color-cobalt) 10%, transparent);
+  --color-primary-glow: color-mix(in oklch, var(--color-cobalt) 25%, transparent);
 
   /* Sea — secondary accent (yellow in this brand) */
   --color-sea: var(--color-sunny);
-  --color-sea-subtle: oklch(0.896 0.166 95.7 / 0.35);
+  --color-sea-subtle: color-mix(in oklch, var(--color-butter) 35%, transparent);
 
   /* Destructive */
   --color-destructive: oklch(0.58 0.2 25);
@@ -68,9 +84,9 @@
 
   /* Warning */
   --color-warning: var(--color-sunny);
-  --color-warning-hover: oklch(0.84 0.17 95);
+  --color-warning-hover: oklch(0.86 0.15 95.8);
   --color-warning-foreground: var(--color-ink);
-  --color-warning-subtle: oklch(0.896 0.166 95.7 / 0.3);
+  --color-warning-subtle: color-mix(in oklch, var(--color-butter) 30%, transparent);
 
   /* Card */
   --color-card: var(--color-paper);
@@ -86,7 +102,7 @@
   --color-secondary-foreground: var(--color-ink);
   --color-muted: var(--color-sunny-soft);
   --color-muted-foreground: var(--color-slate);
-  --color-accent: oklch(0.405 0.222 266.1 / 0.1);
+  --color-accent: color-mix(in oklch, var(--color-cobalt) 10%, transparent);
   --color-accent-foreground: var(--color-ink);
   --color-sidebar: var(--color-paper);
   --color-sidebar-foreground: var(--color-ink);
@@ -94,7 +110,7 @@
   --color-sidebar-primary-foreground: var(--color-paper);
   --color-sidebar-accent: var(--color-sunny-soft);
   --color-sidebar-accent-foreground: var(--color-ink);
-  --color-sidebar-border: oklch(0.234 0.109 268.3 / 0.14);
+  --color-sidebar-border: color-mix(in oklch, var(--color-navy) 14%, transparent);
   --color-sidebar-ring: var(--color-blue);
 
   /* ─── Radius ──────────────────────────────────────────────────── */
@@ -173,11 +189,11 @@
   html {
     color-scheme: light;
     scroll-behavior: smooth;
-    /* Keep #anchor targets clear of the sticky header bar (72px / 80px on lg). */
+    /* Keep #anchor targets clear of the sticky header bar (72px / 110px on lg). */
     scroll-padding-top: 72px;
 
     @media (width >= 64rem) {
-      scroll-padding-top: 80px;
+      scroll-padding-top: 110px;
     }
   }
 
@@ -296,6 +312,14 @@
     max-width: 1440px;
     margin-inline: auto;
     padding-inline: clamp(1.25rem, 3.9vw, 3.5rem);
+  }
+
+  /* v2 artboard: 64px gutters at 1440, 20px on phones */
+  .container-v2 {
+    width: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4.45vw, 4rem);
   }
 
   .no-scrollbar {

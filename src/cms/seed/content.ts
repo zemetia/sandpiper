@@ -651,6 +651,11 @@ export const sitePhotos = {
   lattes: { file: 'lattes-window.webp', alt: 'Two iced lattes by the South Street window' },
   takeout: { file: 'takeout-bag.webp', alt: 'Yellow Sandpiper takeout bag' },
   burrito: { file: 'burrito-latte.webp', alt: 'Breakfast burrito with a latte' },
+  gramFoil: { file: 'gram-foil-sandwich.webp', alt: 'Breakfast sandwich unwrapped from its foil' },
+  gramHand: {
+    file: 'gram-sandwich-hand.webp',
+    alt: 'Sausage, egg and cheese sandwich, cut in half',
+  },
 } as const;
 
 export type SitePhoto = keyof typeof sitePhotos;

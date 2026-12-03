@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Archivo, Bricolage_Grotesque, Caveat, Poppins } from 'next/font/google';
+import { Archivo, Bricolage_Grotesque, Caveat, Inter, Outfit, Poppins } from 'next/font/google';
 
 import { copy } from '@/config/copy';
 import { siteConfig } from '@/config/site';
@@ -41,6 +41,20 @@ const caveat = Caveat({
   weight: ['400', '700'],
 });
 
+const inter = Inter({
+  subsets: ['latin'],
+  variable: '--font-inter',
+  display: 'swap',
+  weight: ['600', '700', '800'],
+});
+
+const outfit = Outfit({
+  subsets: ['latin'],
+  variable: '--font-outfit',
+  display: 'swap',
+  weight: ['400', '500', '600'],
+});
+
 export function generateMetadata(): Metadata {
   return {
     title: { template: siteConfig.seo.titleTemplate, default: siteConfig.seo.defaultTitle },
@@ -65,7 +79,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
   return (
     <html
       lang="en-US"
-      className={`${poppins.variable} ${bricolage.variable} ${archivo.variable} ${caveat.variable}`}
+      className={`${poppins.variable} ${bricolage.variable} ${archivo.variable} ${caveat.variable} ${inter.variable} ${outfit.variable}`}
       suppressHydrationWarning
     >
       <body>
@@ -100,9 +114,9 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
               labels={{
                 explore: copy.explore,
                 visit: copy.visit,
-                instagram: copy.instagram,
-                map: copy.map,
-                call: copy.call,
+                follow: copy.followUs,
+                chat: copy.chatWithUs,
+                whatsapp: copy.whatsapp,
                 newsletter: copy.newsletter,
               }}
             />

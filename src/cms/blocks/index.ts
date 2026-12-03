@@ -26,6 +26,9 @@ import { GiftCardSteps } from './GiftCardSteps';
 import { GramWall } from './GramWall';
 import { Hero } from './Hero';
 import { HomeHero } from './HomeHero';
+import { LandingFavorites } from './LandingFavorites';
+import { LandingHero } from './LandingHero';
+import { LandingSocial } from './LandingSocial';
 import { MediaContent } from './MediaContent';
 import { MenuBoard } from './MenuBoard';
 import { MenuBrowser } from './MenuBrowser';
@@ -42,6 +45,9 @@ import { VisitHours } from './VisitHours';
 import { VisitUs } from './VisitUs';
 
 export const pageBlocks = [
+  LandingHero,
+  LandingFavorites,
+  LandingSocial,
   HomeHero,
   Ribbons,
   MenuBoard,

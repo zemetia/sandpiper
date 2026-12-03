@@ -19,6 +19,21 @@ export const copy = {
   emptyBody:
     'Open the content studio and create a page with the slug "home", or load the Sandpiper starter content from the dashboard.',
   emptyCta: 'Open content studio',
+  notFound: {
+    title: 'Page not found',
+    eyebrow: 'Error 404',
+    heading: 'This page flew off South St.',
+    body: "The link may be old, or the page moved. Let's get you back to breakfast.",
+    home: 'Back to home',
+    menu: 'See the menu',
+    quick: 'Or jump to',
+    links: [
+      { href: '/order', label: 'Order online' },
+      { href: '/catering', label: 'Catering' },
+      { href: '/gift-cards', label: 'Gift cards' },
+      { href: '/contact', label: 'Contact' },
+    ],
+  },
   tags: {
     signature: 'Signature',
     new: 'New',
@@ -37,6 +52,9 @@ export const copy = {
   ticker: 'Café facts',
   explore: 'Explore',
   visit: 'Visit',
+  followUs: 'Follow us on',
+  chatWithUs: 'Chat with us',
+  socialNames: { instagram: 'Instagram', tiktok: 'TikTok', facebook: 'Facebook' },
   newsletter: {
     email: 'Email address',
     thanks: "You're on the list — see you Sunday.",

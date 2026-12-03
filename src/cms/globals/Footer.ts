@@ -20,6 +20,10 @@ export const Footer: GlobalConfig = {
           fields: [
             { name: 'blurb', type: 'textarea', localized: true },
             {
+              ...link({ name: 'cta', appearances: false, required: false }),
+              label: 'Button under the blurb',
+            },
+            {
               type: 'row',
               fields: [
                 {

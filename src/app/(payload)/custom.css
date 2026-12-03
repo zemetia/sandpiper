@@ -34,30 +34,37 @@
   --color-base-950: oklch(0.14 0.006 60);
   --color-base-1000: oklch(0.1 0.005 60);
 
-  /* Sea-teal accent — Payload uses the "success" scale for published/active states */
-  --color-success-50: oklch(0.97 0.02 195);
-  --color-success-100: oklch(0.94 0.04 195);
-  --color-success-150: oklch(0.9 0.06 195);
-  --color-success-200: oklch(0.85 0.08 195);
-  --color-success-250: oklch(0.8 0.09 195);
-  --color-success-300: oklch(0.75 0.1 195);
-  --color-success-350: oklch(0.7 0.105 195);
-  --color-success-400: oklch(0.65 0.105 195);
-  --color-success-450: oklch(0.6 0.1 196);
-  --color-success-500: oklch(0.56 0.095 197);
-  --color-success-550: oklch(0.52 0.09 198);
-  --color-success-600: oklch(0.48 0.085 199);
-  --color-success-650: oklch(0.44 0.078 200);
-  --color-success-700: oklch(0.4 0.07 200);
-  --color-success-750: oklch(0.36 0.062 201);
-  --color-success-800: oklch(0.32 0.054 202);
-  --color-success-850: oklch(0.28 0.046 203);
-  --color-success-900: oklch(0.24 0.038 204);
-  --color-success-950: oklch(0.2 0.03 205);
+  /* Cobalt accent — Payload uses the "success" scale for published/active states */
+  --color-success-50: oklch(0.97 0.032 271);
+  --color-success-100: oklch(0.94 0.064 271);
+  --color-success-150: oklch(0.9 0.096 271);
+  --color-success-200: oklch(0.85 0.128 271);
+  --color-success-250: oklch(0.8 0.144 271);
+  --color-success-300: oklch(0.75 0.16 271);
+  --color-success-350: oklch(0.7 0.168 271);
+  --color-success-400: oklch(0.65 0.168 271);
+  --color-success-450: oklch(0.6 0.16 271);
+  --color-success-500: oklch(0.56 0.152 271);
+  --color-success-550: oklch(0.52 0.144 271);
+  --color-success-600: oklch(0.48 0.136 271);
+  --color-success-650: oklch(0.44 0.125 271);
+  --color-success-700: oklch(0.4 0.112 271);
+  --color-success-750: oklch(0.36 0.099 271);
+  --color-success-800: oklch(0.32 0.086 271);
+  --color-success-850: oklch(0.28 0.074 271);
+  --color-success-900: oklch(0.24 0.061 271);
+  --color-success-950: oklch(0.2 0.048 271);
 
-  --sp-sand: oklch(0.8 0.1 75);
-  --sp-sand-strong: oklch(0.7 0.13 65);
-  --sp-sea: oklch(0.56 0.095 197);
+  /* Sandpiper design tokens (see src/app/globals.css) */
+  --sp-butter: oklch(0.914 0.141 95.8);
+  --sp-cobalt: oklch(0.466 0.166 271.4);
+  --sp-cobalt-deep: oklch(0.377 0.135 271.4);
+  --sp-navy: oklch(0.312 0.087 274.1);
+  --sp-cream: oklch(0.983 0.012 67.7);
+  --sp-lavender: oklch(0.93 0.022 277.5);
+  --sp-sand: var(--sp-butter);
+  --sp-sand-strong: var(--sp-cobalt);
+  --sp-sea: var(--sp-cobalt);
   --sp-warn: oklch(0.77 0.15 75);
   --sp-alert: oklch(0.62 0.19 30);
 }
@@ -69,99 +76,117 @@ html[data-theme='dark'] {
 /* ─── Chrome ──────────────────────────────────────────────────── */
 
 /* ─── Sidebar ─────────────────────────────────────────────────── */
+/* Deep-cobalt rail in both themes: butter wordmark, cream links, butter pill for the active page. */
 
 .nav {
-  --sp-nav-accent: var(--sp-sea);
+  --sp-nav-fg: color-mix(in oklch, var(--sp-cream) 78%, transparent);
+  --sp-nav-muted: color-mix(in oklch, var(--sp-lavender) 55%, transparent);
+  --sp-nav-hover: color-mix(in oklch, var(--sp-cream) 9%, transparent);
+  --sp-nav-line: color-mix(in oklch, var(--sp-cream) 12%, transparent);
   background:
-    radial-gradient(140% 60% at 0% 0%, oklch(0.8 0.1 75 / 0.1), transparent 60%),
-    var(--theme-elevation-50);
-  border-right: 1px solid var(--theme-elevation-100);
-}
-
-html[data-theme='dark'] .nav {
-  --sp-nav-accent: var(--color-success-300);
-  background:
-    radial-gradient(140% 60% at 0% 0%, oklch(0.8 0.1 75 / 0.06), transparent 60%),
-    var(--theme-elevation-50);
+    radial-gradient(
+      120% 45% at 0% 0%,
+      color-mix(in oklch, var(--sp-cobalt) 70%, transparent),
+      transparent 70%
+    ),
+    var(--sp-cobalt-deep);
+  border-right: 0;
+  color: var(--sp-nav-fg);
 }
 
 .nav__scroll {
-  --nav-padding-inline-start: 14px;
-  --nav-padding-inline-end: 14px;
+  --nav-padding-inline-start: 16px;
+  --nav-padding-inline-end: 16px;
+  padding-top: 20px;
   padding-bottom: 16px;
   scrollbar-width: thin;
-  scrollbar-color: var(--theme-elevation-150) transparent;
+  scrollbar-color: var(--sp-nav-line) transparent;
 }
 
 .nav__wrap {
   gap: 2px;
 }
 
+/* Mobile close button / header row inside the drawer */
+.nav__header,
+.nav .nav__mobile-close,
+.nav .hamburger {
+  color: var(--sp-cream);
+}
+
 .sp-nav-brand {
   display: flex;
-  align-items: center;
-  gap: 10px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
   width: 100%;
-  margin-bottom: 18px;
-  padding: 10px;
-  border: 1px solid var(--theme-elevation-100);
-  border-radius: var(--style-radius-m);
-  background: var(--theme-elevation-0);
+  margin-bottom: 20px;
+  padding: 4px 6px 20px;
+  border-bottom: 1px solid var(--sp-nav-line);
   color: inherit;
   text-decoration: none;
-  box-shadow: 0 1px 2px oklch(0 0 0 / 0.04);
-  transition:
-    border-color 150ms ease,
-    box-shadow 150ms ease;
 }
-.sp-nav-brand:hover {
-  border-color: var(--theme-elevation-200);
-  box-shadow: 0 4px 14px -6px oklch(0 0 0 / 0.18);
+.sp-nav-brand__mark {
+  width: 148px;
+  height: auto;
+  transition: transform 200ms ease;
 }
-.sp-nav-brand__text {
-  display: grid;
-  line-height: 1.15;
+.sp-nav-brand:hover .sp-nav-brand__mark {
+  transform: rotate(-2deg) scale(1.02);
 }
-.sp-nav-brand__name {
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
+.sp-nav-brand .sp-wordmark__ink {
+  fill: var(--sp-butter);
+}
+.sp-nav-brand .sp-wordmark__counter {
+  fill: var(--sp-cobalt-deep);
 }
 .sp-nav-brand__sub {
-  font-size: 12px;
-  color: var(--theme-elevation-500);
+  padding-left: 2px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--sp-nav-muted);
 }
 
 .nav-group {
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
 
 .nav-group__toggle {
   align-items: center;
   margin-bottom: 4px;
-  padding: 4px 10px;
+  padding: 4px 12px;
   font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.09em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--theme-elevation-450);
+  color: var(--sp-nav-muted);
+}
+.nav-group__toggle:hover {
+  color: var(--sp-cream);
 }
 .nav-group__toggle svg {
   margin-top: 0;
 }
+.nav-group__toggle svg path,
+.nav-group__toggle svg line {
+  stroke: currentColor;
+}
 
 .nav__link {
-  gap: 10px;
+  gap: 12px;
   width: 100%;
-  padding: 7px 10px;
-  border-radius: var(--style-radius-m);
+  padding: 9px 12px;
+  border-radius: 12px;
   font-size: 14px;
   font-weight: 500;
   line-height: 20px;
-  color: var(--theme-elevation-700);
+  color: var(--sp-nav-fg);
   transition:
     background 150ms ease,
-    color 150ms ease;
+    color 150ms ease,
+    transform 150ms ease;
 }
 
 /* Icon slot — each entity gets its glyph via --sp-icon below. */
@@ -171,38 +196,32 @@ html[data-theme='dark'] .nav {
   width: 18px;
   height: 18px;
   background: currentColor;
-  opacity: 0.7;
+  opacity: 0.75;
   mask: var(--sp-icon, var(--sp-icon-dot)) center / contain no-repeat;
   transition: opacity 150ms ease;
 }
 
 .nav__link:hover {
-  background: var(--theme-elevation-100);
-  color: var(--theme-elevation-1000);
+  background: var(--sp-nav-hover);
+  color: var(--sp-cream);
 }
 .nav__link:hover::before {
   opacity: 1;
 }
 
 .nav__link:has(.nav__link-indicator) {
-  background: var(--theme-elevation-0);
-  color: var(--theme-elevation-1000);
+  background: var(--sp-butter);
+  color: var(--sp-navy);
   font-weight: 600;
-  box-shadow:
-    0 0 0 1px var(--theme-elevation-100),
-    0 2px 8px -3px oklch(0 0 0 / 0.14);
+  box-shadow: 0 6px 16px -8px oklch(0 0 0 / 0.5);
 }
 .nav__link:has(.nav__link-indicator)::before {
   opacity: 1;
-  background: var(--sp-nav-accent);
 }
 
+/* The butter pill already marks the current page. */
 .nav__link-indicator {
-  inset-inline-start: -14px;
-  width: 3px;
-  height: 20px;
-  border-radius: 0 3px 3px 0;
-  background: var(--sp-nav-accent);
+  display: none;
 }
 
 .nav__link-label {
@@ -217,10 +236,25 @@ html[data-theme='dark'] .nav {
   justify-content: space-between;
   width: 100%;
   margin-top: auto;
-  padding: 8px 10px;
-  border: 1px solid var(--theme-elevation-100);
-  border-radius: var(--style-radius-m);
-  background: var(--theme-elevation-0);
+  padding: 8px 12px;
+  border: 1px solid var(--sp-nav-line);
+  border-radius: 14px;
+  background: color-mix(in oklch, var(--sp-navy) 45%, transparent);
+  color: var(--sp-cream);
+}
+.nav__controls a,
+.nav__controls button,
+.nav__controls svg {
+  color: var(--sp-cream);
+}
+.nav__controls svg path,
+.nav__controls svg line,
+.nav__controls svg polyline {
+  stroke: currentColor;
+}
+.nav__controls a:hover,
+.nav__controls button:hover {
+  color: var(--sp-butter);
 }
 
 /* Lucide-style glyphs (stroke icons rendered through mask). */
@@ -276,33 +310,45 @@ html[data-theme='dark'] .nav {
 
 /* ─── Brand ───────────────────────────────────────────────────── */
 
-.sp-mark__bg {
-  fill: var(--theme-elevation-900);
+.sp-wordmark {
+  display: block;
 }
-.sp-mark__bird,
-.sp-mark__eye {
-  fill: var(--sp-sand);
+.sp-wordmark__ink {
+  fill: var(--sp-cobalt);
 }
-.sp-mark__eye {
-  fill: var(--theme-elevation-900);
+.sp-wordmark__counter {
+  fill: var(--theme-bg);
 }
-.sp-mark__shore {
-  stroke: var(--sp-sea);
+html[data-theme='dark'] .sp-wordmark__ink {
+  fill: var(--sp-butter);
 }
 
+.sp-badge__bg {
+  fill: var(--sp-butter);
+}
+.sp-badge .sp-wordmark__ink {
+  fill: var(--sp-cobalt);
+}
+.sp-badge .sp-wordmark__counter {
+  fill: var(--sp-butter);
+}
+
+/* Login + create-first-user */
 .sp-logo {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 14px;
+  gap: 8px;
 }
-.sp-logo__name {
-  font-size: 26px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  line-height: 1.1;
+.sp-logo__mark {
+  width: min(260px, 70vw);
+  height: auto;
 }
 .sp-logo__sub {
-  font-size: 13px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
   color: var(--theme-elevation-500);
 }
 
@@ -312,20 +358,20 @@ html[data-theme='dark'] .nav {
   justify-content: space-between;
   gap: 6px;
   width: 100%;
-  margin: auto 0 8px;
-  padding: 9px 12px;
-  border-radius: var(--style-radius-m);
-  background: var(--theme-elevation-900);
-  color: var(--theme-elevation-0);
+  margin: auto 0 10px;
+  padding: 11px 14px;
+  border-radius: 14px;
+  background: var(--sp-butter);
+  color: var(--sp-navy);
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 700;
   text-decoration: none;
   transition:
     background 150ms ease,
     transform 150ms ease;
 }
 .sp-view-site:hover {
-  background: var(--theme-elevation-1000);
+  background: color-mix(in oklch, var(--sp-butter) 88%, white);
   transform: translateY(-1px);
 }
 .sp-view-site + .nav__controls {

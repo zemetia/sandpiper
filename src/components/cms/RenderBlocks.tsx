@@ -29,6 +29,9 @@ import { GiftCardStepsBlock } from './blocks/GiftCardStepsBlock';
 import { GramWallBlock } from './blocks/GramWallBlock';
 import { HeroBlock } from './blocks/HeroBlock';
 import { HomeHeroBlock } from './blocks/HomeHeroBlock';
+import { LandingFavoritesBlock } from './blocks/LandingFavoritesBlock';
+import { LandingHeroBlock } from './blocks/LandingHeroBlock';
+import { LandingSocialBlock } from './blocks/LandingSocialBlock';
 import { MediaContentBlock } from './blocks/MediaContentBlock';
 import { MenuBoardBlock } from './blocks/MenuBoardBlock';
 import { MenuBrowserBlock } from './blocks/MenuBrowserBlock';
@@ -48,6 +51,12 @@ type Block = NonNullable<Page['layout']>[number];
 
 function renderBlock(block: Block, index: number) {
   switch (block.blockType) {
+    case 'landingHero':
+      return <LandingHeroBlock block={block} isFirst={index === 0} />;
+    case 'landingFavorites':
+      return <LandingFavoritesBlock block={block} />;
+    case 'landingSocial':
+      return <LandingSocialBlock block={block} />;
     case 'homeHero':
       return <HomeHeroBlock block={block} isFirst={index === 0} />;
     case 'ribbons':

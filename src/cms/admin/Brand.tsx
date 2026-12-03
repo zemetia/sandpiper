@@ -1,20 +1,36 @@
-function Mark({ size }: { size: number }) {
+import { WORDMARK_PATHS } from '../../components/shared/Logo/paths';
+
+/**
+ * The Sandpiper Cafe logo for the admin. Same vector paths as the site `<Logo>`, but coloured
+ * through `.sp-wordmark` classes in `custom.css` (the admin doesn't load the site's Tailwind).
+ */
+function Paths() {
+  return WORDMARK_PATHS.map(([x, y, d, role], i) => (
+    <path
+      key={i}
+      transform={`translate(${x} ${y})`}
+      d={d}
+      className={role === 'ink' ? 'sp-wordmark__ink' : 'sp-wordmark__counter'}
+    />
+  ));
+}
+
+export function Wordmark({ className }: { className?: string }) {
   return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 32 32"
-      fill="none"
-      aria-hidden="true"
-      className="sp-mark"
-    >
-      <rect width="32" height="32" rx="9" className="sp-mark__bg" />
-      <path
-        d="M7 19.5c2.6 0 4-1.6 5.5-3.4C14.4 13.8 16.4 11 21 11c2 0 3.4.6 4.5 1.4-1.6-.2-3 .4-3.9 1.6l-2.4 3.2c-1.6 2.1-3.7 3.3-6.7 3.3H7Z"
-        className="sp-mark__bird"
-      />
-      <path d="M8 23.5h16" strokeWidth="1.6" strokeLinecap="round" className="sp-mark__shore" />
-      <circle cx="21.6" cy="13.3" r="0.9" className="sp-mark__eye" />
+    <svg viewBox="0 0 516 220" aria-hidden="true" className={`sp-wordmark ${className ?? ''}`}>
+      <Paths />
+    </svg>
+  );
+}
+
+/** Round badge — the wordmark on the butter circle (same as the favicon). */
+export function Badge({ size }: { size: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 540 540" aria-hidden="true" className="sp-badge">
+      <circle cx="270" cy="270" r="270" className="sp-badge__bg" />
+      <g transform="translate(17.404 170.56)">
+        <Paths />
+      </g>
     </svg>
   );
 }
@@ -23,16 +39,13 @@ function Mark({ size }: { size: number }) {
 export function Logo() {
   return (
     <div className="sp-logo">
-      <Mark size={44} />
-      <div>
-        <div className="sp-logo__name">Sandpiper</div>
-        <div className="sp-logo__sub">Content studio</div>
-      </div>
+      <Wordmark className="sp-logo__mark" />
+      <span className="sp-logo__sub">Content studio</span>
     </div>
   );
 }
 
-/** Nav + browser-tab icon. */
+/** Browser-tab + collapsed-nav icon. */
 export function Icon() {
-  return <Mark size={28} />;
+  return <Badge size={28} />;
 }

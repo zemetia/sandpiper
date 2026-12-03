@@ -24,12 +24,12 @@ const settings: SiteSettingsVO = {
 };
 const footer: NavigationVO['footer'] = {
   blurb: null,
+  cta: { href: '/order', label: 'order ahead', newTab: false, appearance: 'link' },
   items: [{ href: '/menu', label: 'Menu', newTab: false, appearance: 'link' }],
   exploreHeading: 'Explore',
   visitHeading: null,
   copyright: 'Sandpiper Cafe · South Philly',
   note: 'Proudly serving Lavazza',
-  wordmark: 'SANDPIPER',
   newsletter: {
     heading: 'GET THE SPECIALS',
     body: null,
@@ -40,9 +40,9 @@ const footer: NavigationVO['footer'] = {
 const labels = {
   explore: 'Explore',
   visit: 'Visit',
-  instagram: 'Instagram',
-  map: 'Map',
-  call: 'Call us',
+  follow: 'Follow us on',
+  chat: 'Chat with us',
+  whatsapp: 'Message us on WhatsApp',
   newsletter: { email: 'Email', thanks: 'Thanks', invalid: 'Invalid', error: 'Error' },
 };
 
@@ -57,22 +57,33 @@ describe('Footer', () => {
       'href',
       'https://instagram.com/x',
     );
-    expect(screen.getByRole('link', { name: 'Call us' })).toHaveAttribute('href', 'tel:2678586183');
+    expect(screen.getByRole('link', { name: 'order ahead' })).toHaveAttribute('href', '/order');
   });
 
-  it('renders newsletter and wordmark only when configured', () => {
+  it('shows WhatsApp only when a number is set', () => {
     const { rerender } = render(<Footer settings={settings} footer={footer} labels={labels} />);
-    expect(screen.getByRole('button', { name: 'Sign up' })).toBeInTheDocument();
-    expect(screen.getByText('SANDPIPER')).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'Message us on WhatsApp' })).toBeNull();
 
     rerender(
       <Footer
-        settings={settings}
-        footer={{ ...footer, newsletter: null, wordmark: null }}
+        settings={{ ...settings, whatsappUrl: 'https://wa.me/12678586183' }}
+        footer={footer}
         labels={labels}
       />,
     );
+    expect(screen.getByRole('link', { name: 'Message us on WhatsApp' })).toHaveAttribute(
+      'href',
+      'https://wa.me/12678586183',
+    );
+  });
+
+  it('renders the newsletter only when configured', () => {
+    const { rerender } = render(<Footer settings={settings} footer={footer} labels={labels} />);
+    expect(screen.getByRole('button', { name: 'Sign up' })).toBeInTheDocument();
+
+    rerender(
+      <Footer settings={settings} footer={{ ...footer, newsletter: null }} labels={labels} />,
+    );
     expect(screen.queryByRole('button', { name: 'Sign up' })).toBeNull();
-    expect(screen.queryByText('SANDPIPER')).toBeNull();
   });
 });

@@ -154,6 +154,9 @@ export interface Page {
   title: string;
   layout?:
     | (
+        | LandingHeroBlock
+        | LandingFavoritesBlock
+        | LandingSocialBlock
         | HomeHeroBlock
         | RibbonsBlock
         | MenuBoardBlock
@@ -217,76 +220,39 @@ export interface Page {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "HomeHeroBlock".
+ * via the `definition` "LandingHeroBlock".
  */
-export interface HomeHeroBlock {
-  line1?: string | null;
-  line2?: string | null;
+export interface LandingHeroBlock {
+  eyebrow?: string | null;
   /**
-   * Shown in blue.
+   * Each line is a line.
    */
-  accent?: string | null;
-  line3?: string | null;
+  headline?: string | null;
   /**
-   * Small photo set into line 2 (pill shape).
+   * Each pair slides in after the last. Desktop shows both side by side; phones fill the hero with the right photo and tilt the left one in the corner.
    */
-  pillImage?: (number | null) | Media;
-  body?: string | null;
-  links?:
-    | {
-        link: {
-          type?: ('reference' | 'custom') | null;
-          newTab?: boolean | null;
-          reference?: (number | null) | Page;
-          url?: string | null;
-          label: string;
-          appearance?: ('primary' | 'outline' | 'link') | null;
-        };
-        id?: string | null;
-      }[]
-    | null;
-  polaroid?: {
-    image?: (number | null) | Media;
-    /**
-     * Handwritten caption under the photo.
-     */
-    caption?: string | null;
-  };
-  /**
-   * Round blue stamp beside the polaroid.
-   */
-  stamp?: {
-    label?: string | null;
-    value?: string | null;
-  };
   slides?:
     | {
-        menuItem: number | MenuItem;
-        /**
-         * One line. Falls back to the item description.
-         */
-        pitch?: string | null;
-        /**
-         * Optional — overrides the menu item photo.
-         */
-        image?: (number | null) | Media;
+        photoLeft: number | Media;
+        photoRight: number | Media;
         id?: string | null;
       }[]
     | null;
-  orderLink?: {
+  /**
+   * Seconds per pair. 0 turns autoplay off.
+   */
+  autoplay?: number | null;
+  link?: {
     type?: ('reference' | 'custom') | null;
     newTab?: boolean | null;
     reference?: (number | null) | Page;
     url?: string | null;
     label?: string | null;
   };
-  /**
-   * Seconds per slide. 0 turns autoplay off.
-   */
-  autoplay?: number | null;
+  info?: string | null;
   id?: string | null;
   blockName?: string | null;
-  blockType: 'homeHero';
+  blockType: 'landingHero';
 }
 /**
  * Photos used across pages and the menu. Set a focal point so crops look right.
@@ -377,6 +343,46 @@ export interface FolderInterface {
   createdAt: string;
 }
 /**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "LandingFavoritesBlock".
+ */
+export interface LandingFavoritesBlock {
+  eyebrow?: string | null;
+  heading?: string | null;
+  dishes?:
+    | {
+        menuItem: number | MenuItem;
+        /**
+         * Optional — overrides the menu item name.
+         */
+        title?: string | null;
+        /**
+         * Optional — overrides the menu item description.
+         */
+        description?: string | null;
+        /**
+         * Optional pill on the photo.
+         */
+        tag?: string | null;
+        /**
+         * Optional — overrides the menu item photo.
+         */
+        image?: (number | null) | Media;
+        id?: string | null;
+      }[]
+    | null;
+  menuLink?: {
+    type?: ('reference' | 'custom') | null;
+    newTab?: boolean | null;
+    reference?: (number | null) | Page;
+    url?: string | null;
+    label?: string | null;
+  };
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'landingFavorites';
+}
+/**
  * Your product catalogue. Prices, sizes and availability update on the site the moment you publish.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -452,6 +458,119 @@ export interface Category {
   slug?: string | null;
   updatedAt: string;
   createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "LandingSocialBlock".
+ */
+export interface LandingSocialBlock {
+  eyebrow?: string | null;
+  heading?: string | null;
+  /**
+   * Seven photos fill the desktop grid: 1 tall, then pairs. Phones show the first three.
+   */
+  photos?:
+    | {
+        image: number | Media;
+        /**
+         * Icon on the stat pill.
+         */
+        platform?: ('instagram' | 'tiktok' | 'facebook') | null;
+        /**
+         * Empty = no pill.
+         */
+        stat?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  follow?: {
+    platform?: ('instagram' | 'tiktok' | 'facebook') | null;
+    name?: string | null;
+    handle?: string | null;
+    link?: {
+      type?: ('reference' | 'custom') | null;
+      newTab?: boolean | null;
+      reference?: (number | null) | Page;
+      url?: string | null;
+      label?: string | null;
+    };
+  };
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'landingSocial';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "HomeHeroBlock".
+ */
+export interface HomeHeroBlock {
+  line1?: string | null;
+  line2?: string | null;
+  /**
+   * Shown in blue.
+   */
+  accent?: string | null;
+  line3?: string | null;
+  /**
+   * Small photo set into line 2 (pill shape).
+   */
+  pillImage?: (number | null) | Media;
+  body?: string | null;
+  links?:
+    | {
+        link: {
+          type?: ('reference' | 'custom') | null;
+          newTab?: boolean | null;
+          reference?: (number | null) | Page;
+          url?: string | null;
+          label: string;
+          appearance?: ('primary' | 'outline' | 'link') | null;
+        };
+        id?: string | null;
+      }[]
+    | null;
+  polaroid?: {
+    image?: (number | null) | Media;
+    /**
+     * Handwritten caption under the photo.
+     */
+    caption?: string | null;
+  };
+  /**
+   * Round blue stamp beside the polaroid.
+   */
+  stamp?: {
+    label?: string | null;
+    value?: string | null;
+  };
+  slides?:
+    | {
+        menuItem: number | MenuItem;
+        /**
+         * One line. Falls back to the item description.
+         */
+        pitch?: string | null;
+        /**
+         * Optional — overrides the menu item photo.
+         */
+        image?: (number | null) | Media;
+        id?: string | null;
+      }[]
+    | null;
+  orderLink?: {
+    type?: ('reference' | 'custom') | null;
+    newTab?: boolean | null;
+    reference?: (number | null) | Page;
+    url?: string | null;
+    label?: string | null;
+  };
+  /**
+   * Seconds per slide. 0 turns autoplay off.
+   */
+  autoplay?: number | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'homeHero';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -2039,6 +2158,9 @@ export interface PagesSelect<T extends boolean = true> {
   layout?:
     | T
     | {
+        landingHero?: T | LandingHeroBlockSelect<T>;
+        landingFavorites?: T | LandingFavoritesBlockSelect<T>;
+        landingSocial?: T | LandingSocialBlockSelect<T>;
         homeHero?: T | HomeHeroBlockSelect<T>;
         ribbons?: T | RibbonsBlockSelect<T>;
         menuBoard?: T | MenuBoardBlockSelect<T>;
@@ -2094,6 +2216,97 @@ export interface PagesSelect<T extends boolean = true> {
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "LandingHeroBlock_select".
+ */
+export interface LandingHeroBlockSelect<T extends boolean = true> {
+  eyebrow?: T;
+  headline?: T;
+  slides?:
+    | T
+    | {
+        photoLeft?: T;
+        photoRight?: T;
+        id?: T;
+      };
+  autoplay?: T;
+  link?:
+    | T
+    | {
+        type?: T;
+        newTab?: T;
+        reference?: T;
+        url?: T;
+        label?: T;
+      };
+  info?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "LandingFavoritesBlock_select".
+ */
+export interface LandingFavoritesBlockSelect<T extends boolean = true> {
+  eyebrow?: T;
+  heading?: T;
+  dishes?:
+    | T
+    | {
+        menuItem?: T;
+        title?: T;
+        description?: T;
+        tag?: T;
+        image?: T;
+        id?: T;
+      };
+  menuLink?:
+    | T
+    | {
+        type?: T;
+        newTab?: T;
+        reference?: T;
+        url?: T;
+        label?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "LandingSocialBlock_select".
+ */
+export interface LandingSocialBlockSelect<T extends boolean = true> {
+  eyebrow?: T;
+  heading?: T;
+  photos?:
+    | T
+    | {
+        image?: T;
+        platform?: T;
+        stat?: T;
+        id?: T;
+      };
+  follow?:
+    | T
+    | {
+        platform?: T;
+        name?: T;
+        handle?: T;
+        link?:
+          | T
+          | {
+              type?: T;
+              newTab?: T;
+              reference?: T;
+              url?: T;
+              label?: T;
+            };
+      };
+  id?: T;
+  blockName?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -3563,6 +3776,13 @@ export interface Header {
 export interface Footer {
   id: number;
   blurb?: string | null;
+  cta?: {
+    type?: ('reference' | 'custom') | null;
+    newTab?: boolean | null;
+    reference?: (number | null) | Page;
+    url?: string | null;
+    label?: string | null;
+  };
   exploreHeading?: string | null;
   visitHeading?: string | null;
   navItems?:
@@ -3708,6 +3928,15 @@ export interface HeaderSelect<T extends boolean = true> {
  */
 export interface FooterSelect<T extends boolean = true> {
   blurb?: T;
+  cta?:
+    | T
+    | {
+        type?: T;
+        newTab?: T;
+        reference?: T;
+        url?: T;
+        label?: T;
+      };
   exploreHeading?: T;
   visitHeading?: T;
   navItems?:

@@ -65,8 +65,8 @@ function DesktopLink({ link, active }: { link: NavItemVO; active: boolean }) {
       link={link}
       aria-current={active ? 'page' : undefined}
       className={cn(
-        'font-ui text-blue relative py-2 text-[15px] font-extrabold tracking-[0.1em] whitespace-nowrap uppercase',
-        'after:bg-blue after:absolute after:inset-x-0 after:-bottom-0.5 after:h-[3px] after:origin-left after:transition-transform',
+        'font-headline text-cobalt relative py-2 text-[15px] leading-5 font-extrabold tracking-[0.1em] whitespace-nowrap uppercase',
+        'after:bg-cobalt after:absolute after:inset-x-0 after:-bottom-0.5 after:h-[3px] after:origin-left after:transition-transform',
         active ? 'after:scale-x-100' : 'after:scale-x-0 hover:after:scale-x-100',
       )}
     >
@@ -82,10 +82,6 @@ export function HeaderNav({ siteName, nav, settings, labels }: HeaderNavProps) {
   const closeRef = useRef<HTMLButtonElement>(null);
   const isActive = (href: string) =>
     href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(`${href}/`);
-
-  const half = Math.ceil(nav.items.length / 2);
-  const left = nav.items.slice(0, half);
-  const right = nav.items.slice(half);
 
   // Drawer: the CTA is listed second, with its badge.
   const drawerItems: NavItemVO[] = nav.cta
@@ -116,49 +112,45 @@ export function HeaderNav({ siteName, nav, settings, labels }: HeaderNavProps) {
   const instagram = settings.socials.find((s) => s.platform === 'instagram');
 
   return (
-    <div className="bg-sunny border-ink border-b-2">
-      <div className="container-wide grid h-[70px] grid-cols-[1fr_auto] items-center gap-4 lg:h-[78px] lg:grid-cols-[1fr_auto_1fr] lg:gap-8">
-        <nav aria-label={labels.menu} className="hidden items-center gap-10 lg:flex">
-          {left.map((l) => (
+    <div className="bg-butter border-cobalt border-b-[3px] lg:border-b-4">
+      <div className="mx-auto flex h-[69px] max-w-[1440px] items-center gap-2 pr-3 pl-4 lg:h-[106px] lg:justify-between lg:gap-8 lg:px-[clamp(1.25rem,3.9vw,3.5rem)]">
+        <Link href="/" aria-label={`${siteName} — ${labels.home}`} className="shrink-0">
+          <Logo
+            className="text-cobalt h-[57px] w-auto lg:h-[92px]"
+            counterClassName="fill-butter"
+          />
+        </Link>
+
+        <nav aria-label={labels.menu} className="hidden items-center gap-[min(2.8vw,40px)] lg:flex">
+          {nav.items.map((l) => (
             <DesktopLink key={l.href + l.label} link={l} active={isActive(l.href)} />
           ))}
         </nav>
 
-        <Link
-          href="/"
-          aria-label={`${siteName} — ${labels.home}`}
-          className="-ml-1 justify-self-start lg:ml-0 lg:justify-self-center"
-        >
-          <Logo className="h-[56px] w-auto lg:h-[62px]" />
-        </Link>
-
-        <div className="flex items-center justify-end gap-3 lg:gap-10">
-          {right.length > 0 && (
-            <nav aria-label={labels.menu} className="hidden items-center gap-10 lg:flex">
-              {right.map((l) => (
-                <DesktopLink key={l.href + l.label} link={l} active={isActive(l.href)} />
-              ))}
-            </nav>
-          )}
+        <div className="ml-auto flex items-center gap-2 lg:ml-0">
           {nav.cta && (
             <LinkTo
               link={nav.cta}
-              className="bg-blue text-sunny font-ui hover:bg-blue-deep inline-flex h-11 items-center gap-2.5 rounded-full px-5 text-[13px] font-extrabold tracking-[0.1em] whitespace-nowrap uppercase transition-colors lg:h-[42px] lg:px-6 lg:text-sm"
+              className="bg-cobalt text-butter font-headline hover:bg-cobalt-deep inline-flex h-11 items-center gap-1.5 rounded-full px-4 text-xs font-extrabold tracking-[0.1em] whitespace-nowrap uppercase transition-colors lg:h-auto lg:gap-2 lg:px-[26px] lg:py-[15px] lg:text-sm"
             >
               {nav.cta.label}
-              <ArrowUpRight aria-hidden="true" className="size-4" />
+              <ArrowUpRight
+                aria-hidden="true"
+                className="size-[15px] lg:size-[17px]"
+                strokeWidth={1.75}
+              />
             </LinkTo>
           )}
           <button
             ref={toggleRef}
             type="button"
-            className="border-ink text-ink grid size-11 shrink-0 place-items-center rounded-full border-2 lg:hidden"
+            className="border-cobalt text-cobalt grid size-12 shrink-0 place-items-center rounded-full border-2 lg:hidden"
             aria-expanded={open}
             aria-controls="mobile-drawer"
             aria-label={labels.openMenu}
             onClick={() => setOpen(true)}
           >
-            <Menu className="size-5" strokeWidth={2.5} />
+            <Menu className="size-6" strokeWidth={2} />
           </button>
         </div>
       </div>

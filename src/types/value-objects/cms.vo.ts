@@ -90,12 +90,12 @@ export interface NavigationVO {
   };
   footer: {
     blurb: string | null;
+    cta: LinkVO | null;
     items: LinkVO[];
     exploreHeading: string | null;
     visitHeading: string | null;
     copyright: string | null;
     note: string | null;
-    wordmark: string | null;
     newsletter: {
       heading: string | null;
       body: string | null;

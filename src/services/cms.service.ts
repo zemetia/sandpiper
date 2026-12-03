@@ -119,12 +119,12 @@ const getNavigation = cache(async (): Promise<NavigationVO> => {
     },
     footer: {
       blurb: footer.blurb ?? null,
+      cta: toLink(footer.cta),
       items: toLinks(footer.navItems),
       exploreHeading: footer.exploreHeading ?? null,
       visitHeading: footer.visitHeading ?? null,
       copyright: footer.copyright ?? null,
       note: footer.note ?? null,
-      wordmark: footer.wordmark || null,
       newsletter: footer.newsletterEnabled
         ? {
             heading: news?.heading ?? null,

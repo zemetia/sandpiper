@@ -57,12 +57,11 @@ const labels = {
 };
 
 describe('HeaderNav', () => {
-  it('splits desktop links around the logo and marks the current page', () => {
+  it('lists every desktop link in one nav and marks the current page', () => {
     render(<HeaderNav siteName="Sandpiper" nav={nav} settings={settings} labels={labels} />);
-    const [left, right] = screen.getAllByRole('navigation', { name: 'Menu' });
-    expect(within(left as HTMLElement).getAllByRole('link')).toHaveLength(2);
-    expect(within(right as HTMLElement).getByRole('link', { name: 'About' })).toBeInTheDocument();
-    expect(within(left as HTMLElement).getByRole('link', { name: 'Catering' })).toHaveAttribute(
+    const [desktop] = screen.getAllByRole('navigation', { name: 'Menu' }) as [HTMLElement];
+    expect(within(desktop).getByRole('link', { name: 'About' })).toBeInTheDocument();
+    expect(within(desktop).getByRole('link', { name: 'Catering' })).toHaveAttribute(
       'aria-current',
       'page',
     );
