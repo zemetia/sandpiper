@@ -41,14 +41,14 @@ import { HoursRowLabel as HoursRowLabel_45d11b0ad7a365d705b05e5c8176f7ab } from 
 import { NavItemRowLabel as NavItemRowLabel_45d11b0ad7a365d705b05e5c8176f7ab } from '../../../cms/admin/RowLabel'
 import { TextRowLabel as TextRowLabel_45d11b0ad7a365d705b05e5c8176f7ab } from '../../../cms/admin/RowLabel'
 import { Avatar as Avatar_449cb5a744bf1c534f8d677eb283b67b } from '../../../cms/admin/Avatar'
+import { NavAccount as NavAccount_94606a60a4ac5bcc05c22ebf8c9234bf } from '../../../cms/admin/NavAccount'
 import { Icon as Icon_30ebd91e9e497d4885819d35d826364a } from '../../../cms/admin/Brand'
 import { Logo as Logo_30ebd91e9e497d4885819d35d826364a } from '../../../cms/admin/Brand'
 import { HeaderActions as HeaderActions_977e40403fbb122fb176732cfdac11cf } from '../../../cms/admin/HeaderActions'
-import { ViewSiteLink as ViewSiteLink_039a5945bc2f7e4626827fa5ce73ca83 } from '../../../cms/admin/ViewSiteLink'
 import { Dashboard as Dashboard_bcc9457ef7c3b677576160df84c91a20 } from '../../../cms/admin/Dashboard'
 import { NavBrand as NavBrand_a5dff4f2857a560d2ce54fe046743300 } from '../../../cms/admin/NavBrand'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
-import { VercelBlobClientUploadHandler as VercelBlobClientUploadHandler_16c82c5e25f430251a3e3ba57219ff4e } from '@payloadcms/storage-vercel-blob/client'
+import { R2ClientUploadHandler as R2ClientUploadHandler_85cc02ed84006fcc91d3aff39dda669d } from '@payloadcms/storage-r2/client'
 
 /** @type import('payload').ImportMap */
 export const importMap = {
@@ -95,12 +95,12 @@ export const importMap = {
   "/cms/admin/RowLabel#NavItemRowLabel": NavItemRowLabel_45d11b0ad7a365d705b05e5c8176f7ab,
   "/cms/admin/RowLabel#TextRowLabel": TextRowLabel_45d11b0ad7a365d705b05e5c8176f7ab,
   "/cms/admin/Avatar#Avatar": Avatar_449cb5a744bf1c534f8d677eb283b67b,
+  "/cms/admin/NavAccount#NavAccount": NavAccount_94606a60a4ac5bcc05c22ebf8c9234bf,
   "/cms/admin/Brand#Icon": Icon_30ebd91e9e497d4885819d35d826364a,
   "/cms/admin/Brand#Logo": Logo_30ebd91e9e497d4885819d35d826364a,
   "/cms/admin/HeaderActions#HeaderActions": HeaderActions_977e40403fbb122fb176732cfdac11cf,
-  "/cms/admin/ViewSiteLink#ViewSiteLink": ViewSiteLink_039a5945bc2f7e4626827fa5ce73ca83,
   "/cms/admin/Dashboard#Dashboard": Dashboard_bcc9457ef7c3b677576160df84c91a20,
   "/cms/admin/NavBrand#NavBrand": NavBrand_a5dff4f2857a560d2ce54fe046743300,
   "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1,
-  "@payloadcms/storage-vercel-blob/client#VercelBlobClientUploadHandler": VercelBlobClientUploadHandler_16c82c5e25f430251a3e3ba57219ff4e
+  "@payloadcms/storage-r2/client#R2ClientUploadHandler": R2ClientUploadHandler_85cc02ed84006fcc91d3aff39dda669d
 }

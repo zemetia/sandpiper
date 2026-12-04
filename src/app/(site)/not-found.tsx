@@ -27,11 +27,11 @@ export default function NotFound() {
           strokeWidth={1.8}
         />
         <Sparkles
-          className="absolute top-[16%] right-[12%] size-7 rotate-6 opacity-80 lg:size-9"
+          className="absolute top-[7%] right-[10%] size-7 rotate-6 opacity-80 lg:top-[16%] lg:right-[12%] lg:size-9"
           strokeWidth={1.8}
         />
         <Coffee
-          className="absolute right-[6%] bottom-[14%] size-14 rotate-12 opacity-30 lg:size-20"
+          className="absolute right-[6%] bottom-[3%] size-14 rotate-12 opacity-30 lg:bottom-[14%] lg:size-20"
           strokeWidth={2}
         />
         <EggFried

@@ -23,18 +23,6 @@ export function Wordmark({ className }: { className?: string }) {
   );
 }
 
-/** Round badge — the wordmark on the butter circle (same as the favicon). */
-export function Badge({ size }: { size: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 540 540" aria-hidden="true" className="sp-badge">
-      <circle cx="270" cy="270" r="270" className="sp-badge__bg" />
-      <g transform="translate(17.404 170.56)">
-        <Paths />
-      </g>
-    </svg>
-  );
-}
-
 /** Login + create-first-user screen. */
 export function Logo() {
   return (
@@ -45,7 +33,26 @@ export function Logo() {
   );
 }
 
-/** Browser-tab + collapsed-nav icon. */
+/** The "S" of the wordmark plus its splash — readable at 28px where the full wordmark isn't. */
+const MONOGRAM = new Set([4, 5, 18, 19, 20]);
+
+/** Top-bar home link + browser-tab icon: the Sandpiper "S" on the butter circle. */
 export function Icon() {
-  return <Badge size={28} />;
+  return (
+    <svg width={28} height={28} viewBox="0 0 100 100" aria-hidden="true" className="sp-badge">
+      <circle cx="50" cy="50" r="50" className="sp-badge__bg" />
+      <g transform="translate(23.4 -12.4) scale(0.44)">
+        {WORDMARK_PATHS.map(([x, y, d, role], i) =>
+          MONOGRAM.has(i) ? (
+            <path
+              key={i}
+              transform={`translate(${x} ${y})`}
+              d={d}
+              className={role === 'ink' ? 'sp-wordmark__ink' : 'sp-wordmark__counter'}
+            />
+          ) : null,
+        )}
+      </g>
+    </svg>
+  );
 }

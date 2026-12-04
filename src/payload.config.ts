@@ -139,7 +139,7 @@ export default buildConfig({
       graphics: { Logo: '/cms/admin/Brand#Logo', Icon: '/cms/admin/Brand#Icon' },
       beforeDashboard: ['/cms/admin/Dashboard#Dashboard'],
       beforeNavLinks: ['/cms/admin/NavBrand#NavBrand'],
-      afterNavLinks: ['/cms/admin/ViewSiteLink#ViewSiteLink'],
+      logout: { Button: '/cms/admin/NavAccount#NavAccount' },
       actions: ['/cms/admin/HeaderActions#HeaderActions'],
     },
     avatar: { Component: '/cms/admin/Avatar#Avatar' },
