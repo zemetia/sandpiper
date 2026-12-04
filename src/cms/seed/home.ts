@@ -68,6 +68,29 @@ export async function homeLayout(upload: Upload, pages: PageIds, item: (name: st
       info: 'Open daily 7am – 4pm · 1640 South St',
     },
     {
+      blockType: 'landingWelcome',
+      heading: 'Welcome to\nSandpiper Cafe',
+      paragraphs: [
+        {
+          tone: 'lead',
+          text: 'Sandpiper Cafe is a family-owned, fast-casual breakfast and coffee shop located in the heart of Philadelphia’s Rittenhouse Square neighborhood.',
+        },
+        {
+          tone: 'body',
+          text: 'Built on the belief that everyone deserves something better, serving freshly brewed Lavazza coffee and handcrafted espresso drinks, delicious American-style breakfast and lunch, made fresh to order and prepared just the way you like them. Everything is prepared with care to make your experience a little more special.',
+        },
+        {
+          tone: 'body',
+          text: 'Whether you’re starting your morning, enjoying brunch, grabbing a quick bite, or stopping by for great coffee, we’re here to make your day a little better.',
+        },
+        {
+          tone: 'closing',
+          text: 'Good food, great coffee, and a warm welcome — that’s Sandpiper Cafe.',
+        },
+      ],
+      background: await photo('storefront'),
+    },
+    {
       blockType: 'landingFavorites',
       eyebrow: 'ON THE MENU',
       heading: 'Customer favorites',

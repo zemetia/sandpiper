@@ -29,6 +29,7 @@ import { HomeHero } from './HomeHero';
 import { LandingFavorites } from './LandingFavorites';
 import { LandingHero } from './LandingHero';
 import { LandingSocial } from './LandingSocial';
+import { LandingWelcome } from './LandingWelcome';
 import { MediaContent } from './MediaContent';
 import { MenuBoard } from './MenuBoard';
 import { MenuBrowser } from './MenuBrowser';
@@ -46,6 +47,7 @@ import { VisitUs } from './VisitUs';
 
 export const pageBlocks = [
   LandingHero,
+  LandingWelcome,
   LandingFavorites,
   LandingSocial,
   HomeHero,

@@ -647,6 +647,7 @@ export const sitePhotos = {
   lavazzaCups: { file: 'mural-lavazza-cups.webp', alt: 'Mural detail: a Lavazza cup' },
   neonBird: { file: 'neon-bird.webp', alt: 'Blue neon sandpiper bird sign' },
   interior: { file: 'interior.webp', alt: 'Sandpiper dining room and mural' },
+  storefront: { file: 'storefront.webp', alt: 'Sandpiper Cafe storefront at 1640 South St' },
   neonSign: { file: 'neon-sign.webp', alt: 'Sandpiper Cafe neon sign' },
   lattes: { file: 'lattes-window.webp', alt: 'Two iced lattes by the South Street window' },
   takeout: { file: 'takeout-bag.webp', alt: 'Yellow Sandpiper takeout bag' },

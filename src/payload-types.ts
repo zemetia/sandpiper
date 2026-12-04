@@ -155,6 +155,7 @@ export interface Page {
   layout?:
     | (
         | LandingHeroBlock
+        | LandingWelcomeBlock
         | LandingFavoritesBlock
         | LandingSocialBlock
         | HomeHeroBlock
@@ -341,6 +342,30 @@ export interface FolderInterface {
   folderType?: 'media'[] | null;
   updatedAt: string;
   createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "LandingWelcomeBlock".
+ */
+export interface LandingWelcomeBlock {
+  /**
+   * Each line is a line.
+   */
+  heading?: string | null;
+  paragraphs?:
+    | {
+        text?: string | null;
+        tone?: ('lead' | 'body' | 'closing') | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Faded behind the text. Empty = plain cream.
+   */
+  background?: (number | null) | Media;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'landingWelcome';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -2159,6 +2184,7 @@ export interface PagesSelect<T extends boolean = true> {
     | T
     | {
         landingHero?: T | LandingHeroBlockSelect<T>;
+        landingWelcome?: T | LandingWelcomeBlockSelect<T>;
         landingFavorites?: T | LandingFavoritesBlockSelect<T>;
         landingSocial?: T | LandingSocialBlockSelect<T>;
         homeHero?: T | HomeHeroBlockSelect<T>;
@@ -2242,6 +2268,23 @@ export interface LandingHeroBlockSelect<T extends boolean = true> {
         label?: T;
       };
   info?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "LandingWelcomeBlock_select".
+ */
+export interface LandingWelcomeBlockSelect<T extends boolean = true> {
+  heading?: T;
+  paragraphs?:
+    | T
+    | {
+        text?: T;
+        tone?: T;
+        id?: T;
+      };
+  background?: T;
   id?: T;
   blockName?: T;
 }

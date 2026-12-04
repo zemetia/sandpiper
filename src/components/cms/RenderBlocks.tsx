@@ -32,6 +32,7 @@ import { HomeHeroBlock } from './blocks/HomeHeroBlock';
 import { LandingFavoritesBlock } from './blocks/LandingFavoritesBlock';
 import { LandingHeroBlock } from './blocks/LandingHeroBlock';
 import { LandingSocialBlock } from './blocks/LandingSocialBlock';
+import { LandingWelcomeBlock } from './blocks/LandingWelcomeBlock';
 import { MediaContentBlock } from './blocks/MediaContentBlock';
 import { MenuBoardBlock } from './blocks/MenuBoardBlock';
 import { MenuBrowserBlock } from './blocks/MenuBrowserBlock';
@@ -57,6 +58,8 @@ function renderBlock(block: Block, index: number) {
       return <LandingFavoritesBlock block={block} />;
     case 'landingSocial':
       return <LandingSocialBlock block={block} />;
+    case 'landingWelcome':
+      return <LandingWelcomeBlock block={block} />;
     case 'homeHero':
       return <HomeHeroBlock block={block} isFirst={index === 0} />;
     case 'ribbons':

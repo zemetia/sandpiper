@@ -10,19 +10,27 @@ import type { ImageVO } from '@/types/value-objects';
 import { CmsImage } from '../CmsImage';
 
 export interface HeroPhotoSliderProps {
-  slides: { left: ImageVO | null; right: ImageVO | null }[];
-  /** Seconds per pair; 0 disables autoplay. */
+  /** Each slide's photos sit side by side with an 8px seam (one photo fills the hero). */
+  slides: (ImageVO | null)[][];
+  /** Seconds per slide; 0 disables autoplay. */
   interval: number;
   priority?: boolean;
   labels: { region: string; goToSlide: string; pause: string; play: string };
+  className?: string;
 }
 
 /**
- * Photo pairs that slide in from the right, one after another. Only the outgoing and incoming
+ * Photo slides that slide in from the right, one after another. Only the outgoing and incoming
  * pairs animate; the rest wait off-screen on the right, so the loop never sweeps back across.
  * Autoplay pauses on hover/focus, honours reduced motion and has a pause button.
  */
-export function HeroPhotoSlider({ slides, interval, priority, labels }: HeroPhotoSliderProps) {
+export function HeroPhotoSlider({
+  slides,
+  interval,
+  priority,
+  labels,
+  className,
+}: HeroPhotoSliderProps) {
   const count = slides.length;
   const [{ active, prev }, setState] = useState({ active: 0, prev: -1 });
   const reducedMotion = useReducedMotion();
@@ -49,7 +57,7 @@ export function HeroPhotoSlider({ slides, interval, priority, labels }: HeroPhot
       role="group"
       aria-roledescription="carousel"
       aria-label={labels.region}
-      className="absolute inset-0"
+      className={cn('absolute inset-0', className)}
       onMouseEnter={() => setHeld(true)}
       onMouseLeave={() => setHeld(false)}
     >
@@ -69,44 +77,19 @@ export function HeroPhotoSlider({ slides, interval, priority, labels }: HeroPhot
             )}
             style={{ transform: `translateX(${offset})` }}
           >
-            {/* Phones: right photo fills; desktop: left | right with an 8px seam. */}
-            <div className="absolute inset-0 overflow-hidden lg:right-[calc(50%+4px)]">
-              <SlidePhoto
-                image={slide.right}
-                sizes="100vw"
-                priority={priority && i === 0}
-                loading="eager"
-                active={i === active}
-                className="lg:hidden"
-              />
-              <SlidePhoto
-                image={slide.left}
-                sizes="50vw"
-                priority={priority && i === 0}
-                loading="eager"
-                active={i === active}
-                className="max-lg:hidden"
-              />
+            <div className="absolute inset-0 flex gap-2">
+              {slide.map((image, j) => (
+                <div key={j} className="relative h-full flex-1 overflow-hidden">
+                  <SlidePhoto
+                    image={image}
+                    sizes={slide.length > 1 ? `${Math.round(100 / slide.length)}vw` : '100vw'}
+                    priority={priority && i === 0}
+                    loading="eager"
+                    active={i === active}
+                  />
+                </div>
+              ))}
             </div>
-            <div className="absolute inset-y-0 right-0 left-[calc(50%+4px)] overflow-hidden max-lg:hidden">
-              <SlidePhoto
-                image={slide.right}
-                sizes="50vw"
-                priority={priority && i === 0}
-                loading="eager"
-                active={i === active}
-              />
-            </div>
-            {slide.left && (
-              <div className="border-cream absolute top-10 right-7 h-[150px] w-[132px] rotate-6 overflow-hidden rounded-lg border-4 lg:hidden">
-                <CmsImage
-                  image={slide.left}
-                  sizes="132px"
-                  priority={priority && i === 0}
-                  loading="eager"
-                />
-              </div>
-            )}
           </div>
         );
       })}
@@ -162,14 +145,12 @@ function SlidePhoto({
   priority,
   loading,
   active,
-  className,
 }: {
   image: ImageVO | null;
   sizes: string;
   priority?: boolean;
   loading?: 'eager' | 'lazy';
   active: boolean;
-  className?: string;
 }) {
   return (
     <CmsImage
@@ -180,7 +161,6 @@ function SlidePhoto({
       className={cn(
         'transition-[scale] duration-[7000ms] ease-out motion-reduce:transition-none',
         active ? 'scale-100' : 'scale-[1.08]',
-        className,
       )}
     />
   );

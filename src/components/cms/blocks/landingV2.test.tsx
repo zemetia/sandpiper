@@ -5,6 +5,7 @@ import type {
   LandingFavoritesBlock as FavoritesData,
   LandingHeroBlock as HeroData,
   LandingSocialBlock as SocialData,
+  LandingWelcomeBlock as WelcomeData,
   Media,
   MenuItem,
   Page,
@@ -13,6 +14,7 @@ import type {
 import { LandingFavoritesBlock } from './LandingFavoritesBlock';
 import { LandingHeroBlock } from './LandingHeroBlock';
 import { LandingSocialBlock } from './LandingSocialBlock';
+import { LandingWelcomeBlock } from './LandingWelcomeBlock';
 
 vi.mock('@/hooks', () => ({ useReducedMotion: () => false }));
 
@@ -47,7 +49,30 @@ describe('LandingHeroBlock', () => {
     );
     expect(screen.getByRole('link', { name: 'order ahead' })).toHaveAttribute('href', '/order');
     expect(screen.getByText('Open daily 7am – 4pm')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Show slide 2' })).toBeInTheDocument();
+    // Desktop pairs the photos (2 slides); phones give each photo its own slide (4).
+    expect(screen.getAllByRole('button', { name: 'Show slide 2' })).toHaveLength(2);
+    expect(screen.getAllByRole('button', { name: 'Show slide 4' })).toHaveLength(1);
+  });
+});
+
+describe('LandingWelcomeBlock', () => {
+  it('renders the heading lines, every paragraph and the background photo', () => {
+    const block: WelcomeData = {
+      blockType: 'landingWelcome',
+      heading: 'Welcome to\nSandpiper Cafe',
+      paragraphs: [
+        { tone: 'lead', text: 'Family-owned.' },
+        { tone: 'body', text: '  ' },
+        { tone: 'closing', text: 'Good food, great coffee.' },
+      ],
+      background: media('storefront'),
+    };
+    render(<LandingWelcomeBlock block={block} />);
+    expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent('Welcome toSandpiper Cafe');
+    expect(screen.getByText('Family-owned.')).toBeInTheDocument();
+    expect(screen.getByText('Good food, great coffee.')).toHaveClass('text-cobalt-deep');
+    expect(screen.getAllByRole('paragraph')).toHaveLength(2);
+    expect(screen.getByRole('img', { name: 'storefront' })).toBeInTheDocument();
   });
 });
 
